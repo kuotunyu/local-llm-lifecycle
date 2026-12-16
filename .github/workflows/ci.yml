@@ -40,6 +40,9 @@ jobs:
       - name: Oracle tests (option permutation)
         run: python scripts/54_test_option_permutation.py
 
+      - name: Check offline publishing safeguards
+        run: python scripts/test_publish.py
+
       # 重算四個章節並逐欄比對 results/ 的 JSON，外加 README 首屏宣稱表的數字
       # 必須對得回 artifact。任一欄不同就 exit 1。
       - name: Reproduce published numbers from committed data

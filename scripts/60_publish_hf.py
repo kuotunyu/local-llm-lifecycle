@@ -389,7 +389,7 @@ def update_cards_only(api: HfApi, lora_repo: str, gguf_repo: str, dataset_repo: 
 
 def publish_dataset(api: HfApi, repo_id: str) -> None:
     print(f"將 dataset repo 轉為 public：{repo_id}")
-    api.update_repo_visibility(repo_id=repo_id, repo_type="dataset", private=False)
+    api.update_repo_settings(repo_id=repo_id, repo_type="dataset", private=False)
     print(f"dataset repo 已轉 public：https://huggingface.co/datasets/{repo_id}")
 
 
@@ -411,6 +411,9 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true",
                         help="搭配 --cards-only：只印出會上傳的內容，不實際上傳")
     args = parser.parse_args()
+
+    if args.dry_run and not args.cards_only:
+        parser.error('--dry-run 只支援搭配 --cards-only，不會上傳任何檔案')
 
     if args.cards_only:
         # 卡片模式不需要本機權重，但 GGUF 卡片文字裡有檔名，所以還是要知道叫什麼
